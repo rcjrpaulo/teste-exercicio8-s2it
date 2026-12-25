@@ -5,11 +5,15 @@
  */
 package exercicio8;
 
+import java.math.BigInteger;
+
 /**
  *
  * @author paulo
  */
 public class Algoritmo {
+
+    private static final BigInteger LIMIT = BigInteger.valueOf(1000000);
 
     public int run (int a, int b)
     {
@@ -39,12 +43,12 @@ public class Algoritmo {
         for (;sizeOfSmaller < sizeOfBigger; sizeOfSmaller++) {
             stringResult = stringResult + biggestStringNumber.charAt(sizeOfSmaller);
         }
-        int result = Integer.parseInt(stringResult);
         
-        if (result > 1000000) {
+        // BigInteger na comparação: o resultado pode ter até 20 dígitos e não caber em int nem em long.
+        if (new BigInteger(stringResult).compareTo(LIMIT) > 0) {
             return -1;
         }
         
-        return result;
+        return Integer.parseInt(stringResult);
     }        
 }
